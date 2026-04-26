@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AEGIS VISION Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#d0bcff", "primary": "#d0bcff", "on-primary": "#3c0091",
+                        "surface-bright": "#31394d", "inverse-primary": "#6d3bd7", "on-surface": "#dae2fd",
+                        "secondary-fixed": "#a2eeff", "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-low": "#131b2e", "on-surface-variant": "#cbc3d7",
+                        "on-tertiary": "#003824", "on-secondary-fixed-variant": "#004e5a",
+                        "surface-container-lowest": "#060e20", "on-primary-fixed-variant": "#5516be",
+                        "surface-container-high": "#222a3d", "primary-container": "#a078ff",
+                        "secondary-container": "#00cbe6", "surface-variant": "#2d3449",
+                        "surface-container-highest": "#2d3449", "primary-fixed-dim": "#d0bcff",
+                        "background": "#0b1326", "tertiary": "#4edea3", "surface-dim": "#0b1326",
+                        "secondary": "#5de6ff", "on-tertiary-container": "#00311f",
+                        "on-secondary-container": "#00515d", "primary-fixed": "#e9ddff",
+                        "on-tertiary-fixed": "#002113", "error-container": "#93000a",
+                        "outline-variant": "#494454", "on-secondary": "#00363e",
+                        "on-error-container": "#ffdad6", "on-primary-container": "#340080",
+                        "on-primary-fixed": "#23005c", "surface": "#0b1326",
+                        "inverse-on-surface": "#283044", "on-error": "#690005",
+                        "tertiary-fixed-dim": "#4edea3", "outline": "#958ea0",
+                        "inverse-surface": "#dae2fd", "tertiary-fixed": "#6ffbbe",
+                        "error": "#ffb4ab", "tertiary-container": "#00a572",
+                        "secondary-fixed-dim": "#2fd9f4", "surface-container": "#171f33",
+                        "on-background": "#dae2fd", "on-secondary-fixed": "#001f25"
+                    },
+                    "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                    "fontFamily": {
+                        "display-lg": ["Space Grotesk"], "headline-md": ["Space Grotesk"],
+                        "data-mono": ["Space Grotesk"], "label-caps": ["Space Grotesk"], "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(0, 203, 230, 0.1); }
+        .scanning-hud { position: relative; overflow: hidden; }
+        .scanning-hud::before { content: ''; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-top: 2px solid #00cbe6; border-left: 2px solid #00cbe6; z-index: 10; }
+        .scanning-hud::after { content: ''; position: absolute; bottom: 0; right: 0; width: 20px; height: 20px; border-bottom: 2px solid #00cbe6; border-right: 2px solid #00cbe6; z-index: 10; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-base pb-24 md:pb-0">
+    <!-- Header -->
+    <header class="bg-slate-950/40 backdrop-blur-md text-violet-500 font-['Space_Grotesk'] uppercase tracking-[0.2em] text-xs docked full-width top-0 border-b border-white/5 shadow-[0_2px_15px_rgba(0,0,0,0.4)] flex justify-between items-center w-full px-6 py-3 fixed z-50">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-violet-500">security</span>
+        </div>
+        <div class="font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-cyan-400 tracking-tighter text-lg">AEGIS_VISION</div>
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-slate-500 hover:text-cyan-400 transition-colors cursor-pointer">settings</span>
+        </div>
+    </header>
+
+    <main class="pt-24 px-6 max-w-7xl mx-auto">
+        
+        <!-- DASHBOARD VIEW -->
+        <div id="view-dashboard" class="flex flex-col gap-8">
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-panel rounded-xl p-4 flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-4 border-b border-white/10 pb-2">
+                        <h2 class="font-label-caps text-xs text-on-surface-variant">System Status</h2>
+                        <span class="material-symbols-outlined text-tertiary">dns</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center py-6 gap-2">
+                        <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-tertiary/10">
+                            <div class="absolute inset-0 rounded-full border border-tertiary shadow-[0_0_15px_rgba(78,222,163,0.5)]"></div>
+                            <span class="material-symbols-outlined text-tertiary text-3xl">check_circle</span>
+                        </div>
+                        <div class="font-headline-md text-on-surface">Online & Secure</div>
+                        <div class="font-data-mono text-xs text-on-surface-variant flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-tertiary"></span> Core AI Active
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-xl md:col-span-2 scanning-hud h-[300px] relative">
+                    <img id="video-stream" src="/video_feed" class="w-full h-full object-cover opacity-60 z-0 relative"/>
+                    <div class="absolute top-4 left-4 z-10 flex items-center gap-2 bg-surface-container-lowest/80 px-3 py-1 rounded border border-white/10">
+                        <span class="w-2 h-2 rounded-full bg-error"></span>
+                        <span class="font-label-caps text-[10px] text-on-surface uppercase">CAM 01 - LIVE</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 z-10">
+                        <span class="font-data-mono text-xs text-secondary">FPS: <span id="stat-fps">60</span></span>
+                    </div>
+                    <div class="absolute top-1/2 left-0 w-full h-[1px] bg-secondary shadow-[0_0_8px_#5de6ff] z-10 opacity-70"></div>
+                </div>
+            </section>
+            
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-panel rounded-xl p-4">
+                    <div class="font-label-caps text-xs text-on-surface-variant mb-1">Identified Today</div>
+                    <div id="stat-identifications" class="font-display-lg text-4xl text-on-surface">1,492</div>
+                    <div class="font-data-mono text-xs text-tertiary mt-2">+12% vs yesterday</div>
+                </div>
+                <div class="glass-panel rounded-xl p-4">
+                    <div class="font-label-caps text-xs text-on-surface-variant mb-1">New Enrolled</div>
+                    <div id="stat-enrolled" class="font-display-lg text-4xl text-on-surface">24</div>
+                    <div class="font-data-mono text-xs text-secondary mt-2">Active Database: 14k+</div>
+                </div>
+                <div class="glass-panel rounded-xl p-4 border-error/30">
+                    <div class="font-label-caps text-xs text-on-surface-variant mb-1">Active Alerts</div>
+                    <div id="stat-alerts" class="font-display-lg text-4xl text-error">2</div>
+                    <div class="font-data-mono text-xs text-error mt-2">Requires Attention</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PEOPLE VIEW -->
+        <div id="view-people" class="hidden flex flex-col gap-6">
+            <div class="flex justify-between items-end">
+                <h2 class="font-headline-md text-2xl text-on-surface">Subject Directory</h2>
+                <span class="font-data-mono text-xs text-on-surface-variant">DATABASE_SYNC: OK</span>
+            </div>
+            <div id="people-list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Cards will be populated here -->
+            </div>
+        </div>
+
+        <!-- LIVE VIEW (HUD) -->
+        <div id="view-live" class="hidden absolute inset-0 pt-24 pb-24 z-10 flex items-center justify-center pointer-events-none">
+            <div class="relative w-[400px] h-[400px] border-2 border-secondary/20 rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+                <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-secondary shadow-[0_0_10px_#00cbe6]"></div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-secondary shadow-[0_0_10px_#00cbe6]"></div>
+                <!-- Face Box Placeholder -->
+                <div class="absolute top-1/4 left-1/4 right-1/4 bottom-1/4 border border-violet-500/50 bg-violet-500/10">
+                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-black/80 px-2 py-1 rounded text-[10px] font-data-mono text-white whitespace-nowrap">
+                        SUBJECT: <span class="text-secondary">ALEX R.</span> | CONF: <span class="text-tertiary">98%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 w-full h-20 bg-slate-950/80 backdrop-blur-2xl border-t border-white/10 flex justify-around items-center px-4 z-50">
+        <button onclick="showView('dashboard')" class="nav-item flex flex-col items-center gap-1 text-slate-500 hover:text-cyan-400 transition-all">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="text-[10px] font-bold">DASHBOARD</span>
+        </button>
+        <button onclick="showView('live')" class="nav-item flex flex-col items-center gap-1 text-slate-500 hover:text-cyan-400 transition-all">
+            <span class="material-symbols-outlined">videocam</span>
+            <span class="text-[10px] font-bold">LIVE VIEW</span>
+        </button>
+        <button onclick="showView('enroll')" class="nav-item flex flex-col items-center gap-1 text-slate-500 hover:text-cyan-400 transition-all">
+            <span class="material-symbols-outlined">face_6</span>
+            <span class="text-[10px] font-bold">ENROLL</span>
+        </button>
+        <button onclick="showView('people')" class="nav-item flex flex-col items-center gap-1 text-slate-500 hover:text-cyan-400 transition-all">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-[10px] font-bold">PEOPLE</span>
+        </button>
+    </nav>
+
+    <script>
+        function showView(id) {
+            ['dashboard', 'people', 'live'].forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById('view-' + id).classList.remove('hidden');
+            
+            // Special handling for live view (it overlays)
+            if (id === 'live') {
+                document.getElementById('view-dashboard').classList.remove('hidden');
+            }
+
+            if (id === 'people') {
+                loadPeople();
+            }
+        }
+
+        async function loadPeople() {
+            const res = await fetch('/people');
+            const people = await res.json();
+            const list = document.getElementById('people-list');
+            list.innerHTML = people.map(p => `
+                <div class="glass-panel rounded-xl p-4 flex flex-col gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full border border-secondary/30 bg-surface-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary text-2xl">person</span>
+                        </div>
+                        <div>
+                            <h3 class="font-data-mono text-on-surface">${p.name}</h3>
+                            <span class="text-[10px] text-primary uppercase">${p.access_level}</span>
+                        </div>
+                    </div>
+                    <div class="h-[1px] bg-white/10 w-full"></div>
+                    <div class="flex justify-between text-xs font-data-mono">
+                        <span class="text-white/50">CONFIDENCE</span>
+                        <span class="text-tertiary">${p.confidence}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function updateStats() {
+            try {
+                const res = await fetch('/status');
+                const data = await res.json();
+                document.getElementById('stat-fps').innerText = data.fps;
+                document.getElementById('stat-identifications').innerText = data.identifications.toLocaleString();
+                document.getElementById('stat-enrolled').innerText = data.new_enrolled;
+                document.getElementById('stat-alerts').innerText = data.alerts;
+            } catch (e) {}
+        }
+
+        setInterval(updateStats, 1000);
+    </script>
+</body>
+</html>
